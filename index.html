@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Serou · 2027 🌷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --beige: #f5efe6;
+      --cream: #fcf8f3;
+      --pink-soft: #f9dce5;
+      --pink: #f3b8c8;
+      --rose: #d97c99;
+      --ink: #47373b;
+      --muted: #8b7279;
+      --shadow: 0 20px 50px rgba(139, 92, 108, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(243, 184, 200, 0.45), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(249, 220, 229, 0.65), transparent 48%),
+        linear-gradient(160deg, var(--beige), var(--cream) 55%, var(--pink-soft));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating ambient hearts & petals */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .float-item {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-110vh) rotate(28deg) scale(1.15); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 5;
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      background: rgba(252, 248, 243, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(217, 124, 153, 0.25);
+      border-radius: 30px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .screen.active { display: block; }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pink-soft);
+      color: var(--rose);
+      border: 1px solid rgba(217, 124, 153, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1, h2 {
+      font-family: 'Amiri', serif;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 8px; }
+    h2 { font-size: 1.85rem; margin-bottom: 10px; }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    .pass-input {
+      width: 100%;
+      text-align: center;
+      font-size: 1.5rem;
+      letter-spacing: 0.35em;
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 20px;
+      border: 2px solid var(--pink);
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .pass-input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(243, 184, 200, 0.35);
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rose), #e69db3);
+      box-shadow: 0 10px 24px rgba(217, 124, 153, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(0.98); }
+
+    .feedback {
+      min-height: 28px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--rose);
+    }
+    .hint-pill {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: #fff2f6;
+      border: 1px dashed var(--rose);
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .hint-pill.show { display: inline-block; }
+
+    /* Song card */
+    .song-box {
+      background: linear-gradient(145deg, #fff, var(--pink-soft));
+      border: 1.5px solid rgba(217, 124, 153, 0.3);
+      border-radius: 24px;
+      padding: 20px;
+      margin: 18px 0;
+    }
+    .vinyl {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, var(--cream) 0 18%, var(--rose) 19% 34%, #3c2a30 35% 100%);
+      border: 4px solid #fff;
+      box-shadow: 0 10px 24px rgba(71, 55, 59, 0.18);
+      display: grid;
+      place-items: center;
+    }
+    .vinyl.spin { animation: spinDisc 5s linear infinite; }
+    @keyframes spinDisc { to { transform: rotate(360deg); } }
+
+    .song-title { font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+    .song-artist { font-size: 0.92rem; color: var(--muted); margin-bottom: 12px; }
+
+    .audio-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-soft {
+      border: 1.5px solid var(--rose);
+      background: #fff;
+      color: var(--rose);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Letter */
+    .letter-box {
+      direction: ltr;
+      text-align: center;
+      background: #fff;
+      border: 1.5px solid rgba(217, 124, 153, 0.25);
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin: 18px 0 22px;
+      line-height: 2;
+      font-size: 1.06rem;
+      font-weight: 600;
+      white-space: pre-line;
+      box-shadow: inset 0 0 0 4px var(--cream);
+    }
+
+    .gift-btn {
+      font-size: 1.12rem;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #c96887, var(--rose));
+    }
+
+    /* Roses storm overlay */
+    #rosesOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    #rosesOverlay.active { opacity: 1; }
+
+    .rose-burst {
+      position: absolute;
+      left: 50%;
+      top: 55%;
+      font-size: var(--size, 42px);
+      transform: translate(-50%, -50%) scale(0.2);
+      animation: roseFace var(--dur, 2.2s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes roseFace {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+      }
+      25% { opacity: 1; }
+      75% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--scale, 1.8)) rotate(var(--rot, 120deg));
+      }
+    }
+
+    /* Final soft reveal */
+    #loveReveal {
+      display: none;
+      margin-top: 26px;
+      padding: 12px 8px;
+      background: transparent;
+      border: none;
+      animation: popLove 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #loveReveal.show { display: block; }
+    .love-word {
+      direction: ltr;
+      font-family: 'Amiri', serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: #b85d79;
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+    }
+    .love-from {
+      direction: ltr;
+      margin-top: 4px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    @keyframes popLove {
+      from { opacity: 0; transform: scale(0.85) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" id="ambientLayer"></div>
+  <div id="rosesOverlay"></div>
+
+  <main class="container">
+    <!-- 1. PASSWORD SCREEN -->
+    <section class="screen active" id="lockScreen">
+      <div class="badge">💗 سرّ صغير لقلبك</div>
+      <h1>أدخلي كلمة السر</h1>
+      <p class="subtitle">صفحة وردية بيج ناعمة مخبّأة لكِ وحدكِ 🌸</p>
+
+      <input
+        type="password"
+        id="passInput"
+        class="pass-input"
+        placeholder="••••"
+        maxlength="10"
+        autocomplete="off"
+      />
+      <button class="btn" id="unlockBtn">فتح الصفحة ✨</button>
+
+      <div class="feedback" id="feedbackText"></div>
+      <div class="hint-pill" id="hintPill">try 2027 🌷</div>
+    </section>
+
+    <!-- 2. SONG + LETTER + GIFT SCREEN -->
+    <section class="screen" id="mainScreen">
+      <div class="badge">🌷 أُهديت لكِ بحب</div>
+      <h2>لو على قلبي</h2>
+      <p class="subtitle">اسمعيها أولاً، ثم اقرئي رسالتي لكِ</p>
+
+      <div class="song-box">
+        <div class="vinyl" id="vinylDisc"></div>
+        <div class="song-title">لو على قلبي</div>
+        <div class="song-artist">فضل شاكر 🎧</div>
+
+        <audio id="songAudio" preload="none" src=""></audio>
+
+        <div class="audio-controls">
+          <button class="btn-soft" id="playSongBtn">▶ تشغيل النغمة</button>
+          <a
+            class="btn-soft"
+            style="text-decoration:none;"
+            href="https://youtu.be/elKpkk_I-_U?si=bMAbwhJQ3WH-Pkbg"
+            target="_blank"
+            rel="noopener"
+          >اسمعيها على YouTube 🎶</a>
+        </div>
+      </div>
+
+      <div class="letter-box" id="letterBox">Made you something as gorggg as you are
+Ily babe 💗</div>
+
+      <button class="btn gift-btn" id="openGiftBtn">open the gift 💐</button>
+
+      <div id="loveReveal">
+        <div style="font-size:1.3rem;opacity:0.85;margin-bottom:4px;">🌷 💗 🌷</div>
+        <div class="love-word">The cutest serou ever</div>
+        <div class="love-from">From Wisso</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Ambient floating roses & hearts
+    const ambient = document.getElementById('ambientLayer');
+    const glyphs = ['🌸', '💗', '🌷', '🤍', '🌹', '✨'];
+    for (let i = 0; i < 20; i++) {
+      const el = document.createElement('span');
+      el.className = 'float-item';
+      el.textContent = glyphs[i % glyphs.length];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.fontSize = (16 + Math.random() * 18) + 'px';
+      el.style.animationDuration = (8 + Math.random() * 9) + 's';
+      el.style.animationDelay = (-Math.random() * 10) + 's';
+      ambient.appendChild(el);
+    }
+
+    // Password logic: 2 wrong tries -> show "try 2027", 3rd try or correct "2027" unlocks
+    const CORRECT_PASS = '2027';
+    let wrongAttempts = 0;
+
+    const passInput = document.getElementById('passInput');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const feedbackText = document.getElementById('feedbackText');
+    const hintPill = document.getElementById('hintPill');
+    const lockScreen = document.getElementById('lockScreen');
+    const mainScreen = document.getElementById('mainScreen');
+
+    function handleUnlock() {
+      const val = passInput.value.trim();
+
+      if (val === CORRECT_PASS) {
+        feedbackText.textContent = 'أهلاً بكِ 💗';
+        setTimeout(() => {
+          lockScreen.classList.remove('active');
+          mainScreen.classList.add('active');
+        }, 350);
+        return;
+      }
+
+      wrongAttempts += 1;
+      passInput.value = '';
+      passInput.focus();
+
+      if (wrongAttempts === 2) {
+        feedbackText.textContent = 'جرّبي مرة أخرى:';
+        hintPill.classList.add('show');
+      } else if (wrongAttempts >= 3) {
+        hintPill.classList.add('show');
+        feedbackText.textContent = 'خلاص فتحناها لكِ تقديراً لمحاولتكِ 🌸';
+        setTimeout(() => {
+          lockScreen.classList.remove('active');
+          mainScreen.classList.add('active');
+        }, 900);
+      } else {
+        feedbackText.textContent = 'كلمة السر غير صحيحة، حاولي مرة ثانية 💕';
+      }
+    }
+
+    unlockBtn.addEventListener('click', handleUnlock);
+    passInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleUnlock();
+    });
+
+    // Audio player (uses real src if provided, otherwise gentle fallback chime)
+    const songAudio = document.getElementById('songAudio');
+    const playSongBtn = document.getElementById('playSongBtn');
+    const vinylDisc = document.getElementById('vinylDisc');
+    let isPlaying = false;
+    let fallbackCtx = null;
+    let fallbackTimer = null;
+
+    function startFallbackMelody() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      fallbackCtx = new AudioCtx();
+      const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63];
+      let idx = 0;
+
+      function playNote() {
+        if (!isPlaying || !fallbackCtx) return;
+        const osc = fallbackCtx.createOscillator();
+        const gain = fallbackCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = notes[idx % notes.length];
+        gain.gain.setValueAtTime(0.001, fallbackCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.04, fallbackCtx.currentTime + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0008, fallbackCtx.currentTime + 1.1);
+        osc.connect(gain);
+        gain.connect(fallbackCtx.destination);
+        osc.start();
+        osc.stop(fallbackCtx.currentTime + 1.15);
+        idx++;
+        fallbackTimer = setTimeout(playNote, 950);
+      }
+      playNote();
+    }
+
+    function stopFallbackMelody() {
+      clearTimeout(fallbackTimer);
+      if (fallbackCtx) {
+        fallbackCtx.close().catch(() => {});
+        fallbackCtx = null;
+      }
+    }
+
+    playSongBtn.addEventListener('click', async () => {
+      if (!isPlaying) {
+        isPlaying = true;
+        vinylDisc.classList.add('spin');
+        playSongBtn.textContent = '⏸ إيقاف مؤقت';
+
+        if (songAudio.src && songAudio.src.trim() !== '') {
+          try {
+            await songAudio.play();
+            return;
+          } catch (_) {}
+        }
+        startFallbackMelody();
+      } else {
+        isPlaying = false;
+        vinylDisc.classList.remove('spin');
+        playSongBtn.textContent = '▶ تشغيل النغمة';
+        songAudio.pause();
+        stopFallbackMelody();
+      }
+    });
+
+    // Open the gift -> massive roses burst -> final soft reveal
+    const openGiftBtn = document.getElementById('openGiftBtn');
+    const rosesOverlay = document.getElementById('rosesOverlay');
+    const loveReveal = document.getElementById('loveReveal');
+
+    openGiftBtn.addEventListener('click', () => {
+      rosesOverlay.innerHTML = '';
+      rosesOverlay.classList.add('active');
+
+      const roseSet = ['🌹', '🌷', '🌸', '💐', '🌺', '💗', '❤️'];
+      const total = 85;
+
+      for (let i = 0; i < total; i++) {
+        const r = document.createElement('span');
+        r.className = 'rose-burst';
+        r.textContent = roseSet[i % roseSet.length];
+
+        const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.4;
+        const dist = 140 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.65;
+        const tx = Math.cos(angle) * dist + 'px';
+        const ty = Math.sin(angle) * dist + 'px';
+
+        r.style.setProperty('--tx', tx);
+        r.style.setProperty('--ty', ty);
+        r.style.setProperty('--size', (32 + Math.random() * 46) + 'px');
+        r.style.setProperty('--scale', (1.35 + Math.random() * 1.45).toFixed(2));
+        r.style.setProperty('--rot', ((Math.random() - 0.5) * 320).toFixed(0) + 'deg');
+        r.style.setProperty('--dur', (1.7 + Math.random() * 1.3).toFixed(2) + 's');
+        r.style.animationDelay = (Math.random() * 0.28).toFixed(2) + 's';
+
+        rosesOverlay.appendChild(r);
+      }
+
+      setTimeout(() => {
+        loveReveal.classList.add('show');
+        loveReveal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 650);
+
+      setTimeout(() => {
+        rosesOverlay.classList.remove('active');
+      }, 3100);
+    });
+  </script>
+</body>
+</html>
